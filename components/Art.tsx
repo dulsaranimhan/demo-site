@@ -155,3 +155,62 @@ export function Wave({ className }: { className?: string }) {
     </svg>
   );
 }
+
+// ---------- Skyline layers (original illustration: dagoba, hills, palms) ----------
+
+function Dagoba({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <rect x="-100" y="-14" width="200" height="14" fill="#fff8ea" stroke="#c8932b" strokeWidth="1.5" />
+      <rect x="-80" y="-28" width="160" height="14" fill="#fff8ea" stroke="#c8932b" strokeWidth="1.5" />
+      <path d="M-65 -28 C -65 -135 65 -135 65 -28 Z" fill="#fffdf6" stroke="#c8932b" strokeWidth="1.5" />
+      <rect x="-14" y="-126" width="28" height="18" fill="#fff8ea" stroke="#c8932b" strokeWidth="1.5" />
+      <path d="M-9 -126 L0 -196 L9 -126 Z" fill="#f2c14e" stroke="#a8761a" strokeWidth="1" />
+      <circle cx="0" cy="-200" r="3.5" fill="#f2c14e" />
+    </g>
+  );
+}
+
+function Palm({ x, y, s = 1, lean = 1 }: { x: number; y: number; s?: number; lean?: number }) {
+  const fronds = [-70, -35, 0, 35, 70, 110, -110];
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s * lean} ${s})`}>
+      <path d="M0 0 C 8 -60, -4 -110, 10 -165" stroke="#083d37" strokeWidth="7" strokeLinecap="round" />
+      {fronds.map((a) => (
+        <ellipse key={a} cx="10" cy="-165" rx="52" ry="6.5" fill="#083d37" transform={`rotate(${a - 90} 10 -165) translate(46 0)`} />
+      ))}
+    </g>
+  );
+}
+
+export function SkylineFar({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M0 260 C 160 190, 300 250, 470 210 S 780 150, 960 220 S 1240 190, 1440 240 V400 H0 Z" fill="#cfe3dc" opacity="0.8" />
+    </svg>
+  );
+}
+
+export function SkylineMid({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M0 300 C 200 250, 360 300, 560 270 S 900 230, 1100 280 S 1340 260, 1440 290 V400 H0 Z" fill="#7bb5a8" />
+      <Dagoba x={330} y={292} s={1.05} />
+      <Dagoba x={1130} y={290} s={0.62} />
+    </svg>
+  );
+}
+
+export function SkylineNear({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M0 350 C 240 330, 480 360, 720 344 S 1200 330, 1440 350 V400 H0 Z" fill="#0e5a52" />
+      <Palm x={90} y={370} s={1.25} />
+      <Palm x={210} y={372} s={0.85} lean={-1} />
+      <Palm x={1260} y={372} s={1.15} lean={-1} />
+      <Palm x={1370} y={376} s={0.8} />
+      <ellipse cx="640" cy="378" rx="70" ry="8" fill="#14766b" />
+      <ellipse cx="820" cy="386" rx="56" ry="7" fill="#14766b" />
+    </svg>
+  );
+}

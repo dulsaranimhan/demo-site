@@ -17,7 +17,8 @@ export default function Nav() {
       <a href="#top" className="nav-logo">THAMBARAWILA</a>
       <nav className="nav-links">
         <a href="#about">About</a>
-        <a href="#the-day">The Day</a>
+        <a href="#story">Story</a>
+        <a href="#lineup">Lineup</a>
         <a href="#gallery">Gallery</a>
       </nav>
       <a href="#tickets" className="btn btn-ghost">Buy Tickets</a>
