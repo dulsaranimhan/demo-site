@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Raleway, Montserrat, Noto_Serif_Sinhala } from "next/font/google";
+import { Raleway, Montserrat, Cormorant_Garamond, Noto_Serif_Sinhala } from "next/font/google";
 import Chrome from "@/components/Chrome";
 import "./globals.css";
 
@@ -7,6 +7,13 @@ const raleway = Raleway({
   subsets: ["latin"],
   variable: "--font-display",
   weight: ["300", "400", "500", "600", "700"],
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
 });
 
 const montserrat = Montserrat({
@@ -34,12 +41,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#12060b",
+  themeColor: "#05070f",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${raleway.variable} ${montserrat.variable} ${sinhala.variable}`}>
+    <html lang="en" className={`${raleway.variable} ${montserrat.variable} ${cormorant.variable} ${sinhala.variable}`}>
       <body>
         <Chrome />
         {children}

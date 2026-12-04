@@ -2,8 +2,18 @@
 
 import { useEffect, useRef } from "react";
 import { useScrollScene } from "@/lib/hooks";
-import Petals from "./Petals";
+import Embers from "./Embers";
 import { Lotus, Moonstone, Violin, SkylineFar, SkylineMid, SkylineNear } from "./Art";
+
+// Deterministic star field (SSR-safe)
+const STARS = Array.from({ length: 110 }, (_, i) => ({
+  left: `${(i * 53.7) % 100}%`,
+  top: `${(i * 31.3) % 62}%`,
+  width: `${1 + ((i * 7) % 3) * 0.7}px`,
+  height: `${1 + ((i * 7) % 3) * 0.7}px`,
+  animationDelay: `${(i * 0.37) % 6}s`,
+  animationDuration: `${3 + ((i * 5) % 5)}s`,
+}));
 
 /** Pinned cinematic hero: scroll drives parallax, the title fades and a second headline takes over. */
 export default function Hero() {
@@ -26,8 +36,14 @@ export default function Hero() {
     <section ref={ref} id="top" className="hx">
       <div className="hx-stage">
         <div className="hx-sky" />
+        <div className="hx-stars" aria-hidden="true">
+          {STARS.map((st, i) => (
+            <i key={i} style={st} />
+          ))}
+        </div>
+        <div className="hx-moondisc" />
+        <div className="hx-rays" />
         <div className="hx-sun" />
-        <Petals />
 
         <div className="hx-moon">
           <Moonstone className="moonstone" />
@@ -35,6 +51,9 @@ export default function Hero() {
 
         <SkylineFar className="hx-layer hx-far" />
         <SkylineMid className="hx-layer hx-mid" />
+        <div className="hx-fog hx-fog-a" />
+        <div className="hx-fog hx-fog-b" />
+        <Embers />
 
         <Violin className="hx-violin" />
 
