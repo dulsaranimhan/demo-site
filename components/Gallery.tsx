@@ -1,15 +1,13 @@
 "use client";
 
 import { useRef } from "react";
-import { Violin, Lotus, Moonstone, Lamp, Blossom } from "./Art";
-
 const ITEMS = [
-  { label: "Violin at dusk", tone: "g1", art: <Violin className="g-art g-violin" /> },
-  { label: "Nelum mal", tone: "g2", art: <Lotus className="g-art" /> },
-  { label: "Sandakada pahana", tone: "g3", art: <Moonstone className="g-art" /> },
-  { label: "Pahana", tone: "g4", art: <Lamp className="g-art g-lamp" /> },
-  { label: "Blossoms", tone: "g5", art: <Blossom className="g-art" hue="#f6c453" /> },
-  { label: "Evening melody", tone: "g6", art: <Blossom className="g-art" hue="#ffffff" /> },
+  { label: "Strings", tone: "g1" },
+  { label: "Stage", tone: "g2" },
+  { label: "Crowd", tone: "g3" },
+  { label: "Lights", tone: "g4" },
+  { label: "Artists", tone: "g5" },
+  { label: "Finale", tone: "g6" },
 ];
 
 /** Horizontal drag gallery. Swap the illustrated tiles for real photos (see README). */
@@ -49,7 +47,7 @@ export default function Gallery() {
       >
         {ITEMS.map((g, i) => (
           <figure key={g.label} className={`gx-tile ${g.tone}`} style={{ ["--r" as string]: i % 2 ? "2deg" : "-2deg" }}>
-            {g.art}
+            <span className="gx-ph">Photo</span>
             <figcaption>
               <span>{String(i + 1).padStart(2, "0")}</span>
               {g.label}

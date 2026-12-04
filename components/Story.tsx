@@ -2,26 +2,25 @@
 
 import { useRef, useState } from "react";
 import { useScrollScene } from "@/lib/hooks";
-import { Violin, Lotus, Lamp } from "./Art";
 
 const CHAPTERS = [
   {
     kicker: "Chapter I",
     title: "The Violin Speaks",
     text: "It begins with a single drawn bow. Strings carry the island's oldest melodies into the hall — tender, soaring, unmistakably ours.",
-    art: <Violin className="st-violin" />,
+    art: <span className="st-num">I</span>,
   },
   {
     kicker: "Chapter II",
     title: "Nelum Mal Rises",
     text: "Like the lotus rising from still water, songs unfold petal by petal — voices, rhythm and colour opening together across the stage.",
-    art: <Lotus className="st-lotus" />,
+    art: <span className="st-num">II</span>,
   },
   {
     kicker: "Chapter III",
     title: "Pahana Lights the Night",
     text: "Brass lamps are lit, and the evening glows. A finale of music, flowers and flame to send every heart home humming.",
-    art: <Lamp className="st-lamp" />,
+    art: <span className="st-num">III</span>,
   },
 ];
 

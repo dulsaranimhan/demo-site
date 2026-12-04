@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useScrollScene } from "@/lib/hooks";
 import Embers from "./Embers";
-import { Lotus, Moonstone, Violin, SkylineFar, SkylineMid, SkylineNear } from "./Art";
+import { Moonstone, SkylineFar, SkylineMid, SkylineNear } from "./Art";
 
 // Deterministic star field (SSR-safe)
 const STARS = Array.from({ length: 110 }, (_, i) => ({
@@ -55,7 +55,6 @@ export default function Hero() {
         <div className="hx-fog hx-fog-b" />
         <Embers />
 
-        <Violin className="hx-violin" />
 
         <div className="hx-title-wrap">
           <p className="eyebrow hx-eyebrow">A Night of Sri Lankan Music</p>
@@ -67,7 +66,6 @@ export default function Hero() {
             ))}
           </h1>
           <p className="hx-sinhala">තඹරාවිල</p>
-          <Lotus className="hx-lotus" />
         </div>
 
         <div className="hx-headline" aria-hidden="true">

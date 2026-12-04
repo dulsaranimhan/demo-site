@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Lotus } from "./Art";
 
 /** Global UI chrome: preloader, scroll progress bar, custom cursor, magnetic buttons. */
 export default function Chrome() {
@@ -78,7 +77,7 @@ export default function Chrome() {
   return (
     <>
       <div className={`preloader ${loaded ? "done" : ""}`} aria-hidden={loaded}>
-        <Lotus className="pre-lotus" />
+        <div className="pre-ring" />
         <p className="pre-title">THAMBARAWILA</p>
         <p className="pre-sub">තඹරාවිල</p>
         <div className="pre-line" />

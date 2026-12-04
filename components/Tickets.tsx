@@ -1,27 +1,22 @@
 "use client";
 
-import { Blossom, Lotus, Moonstone } from "./Art";
-
 // TODO: replace names, prices and the booking link with the real ones.
 const TIERS = [
   {
     name: "General",
     price: "LKR 2,500",
     perks: ["Reserved seat", "Full concert access", "Digital ticket"],
-    art: <Blossom className="tier-art" hue="#f6c453" />,
   },
   {
     name: "Premium",
     price: "LKR 5,000",
     perks: ["Front-section seat", "Full concert access", "Souvenir lotus pin"],
-    art: <Lotus className="tier-art" />,
     featured: true,
   },
   {
     name: "VIP",
     price: "LKR 10,000",
     perks: ["Front-row seat", "Meet the artists", "Souvenir lotus pin"],
-    art: <Moonstone className="tier-art" />,
   },
 ];
 
@@ -50,7 +45,6 @@ export default function Tickets() {
           onPointerLeave={reset}
         >
           {t.featured && <span className="tier-badge">Most loved</span>}
-          <div className="tier-art-wrap">{t.art}</div>
           <h3>{t.name}</h3>
           <p className="tier-price">{t.price}</p>
           <ul>

@@ -8,7 +8,7 @@ import Tickets from "@/components/Tickets";
 import Countdown from "@/components/Countdown";
 import Faq from "@/components/Faq";
 import Reveal from "@/components/Reveal";
-import { Lotus, Lamp, Wave } from "@/components/Art";
+import { Wave } from "@/components/Art";
 
 export default function Home() {
   return (
@@ -74,7 +74,7 @@ export default function Home() {
           {["Artist Name", "Artist Name", "Artist Name"].map((n, i) => (
             <Reveal key={i} delay={i * 120} className="guest">
               <div className="guest-ring">
-                <Lotus className="guest-lotus" />
+                <span className="gx-ph">Photo</span>
               </div>
               <h3>{n}</h3>
               <span>Guest Performance</span>
@@ -95,8 +95,6 @@ export default function Home() {
 
       {/* TICKETS */}
       <section id="tickets" className="section tickets">
-        <Lamp className="lamp lamp-l" />
-        <Lamp className="lamp lamp-r" />
         <Reveal>
           <p className="eyebrow">Reserve your seat</p>
           <h2 className="h2">Join the Night</h2>
@@ -117,7 +115,6 @@ export default function Home() {
       </section>
 
       <footer className="footer">
-        <Lotus className="footer-lotus" />
         <h3>THAMBARAWILA</h3>
         <p>තඹරාවිල · A night of Sri Lankan music</p>
         <p className="footer-small">Need help? +94 XX XXX XXXX · hello@thambarawila.lk</p>

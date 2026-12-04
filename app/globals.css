@@ -613,3 +613,22 @@ body::after { mix-blend-mode: screen; opacity: 0.05; }
 /* ---------- Footer ---------- */
 .footer { background: linear-gradient(180deg, var(--bg), #02030a); border-top: 1px solid var(--line); color: var(--muted); }
 .footer h3 { color: var(--paper); font-family: var(--font-serif), serif; font-weight: 300; letter-spacing: 0.4em; }
+
+/* =====================================================================
+   NO-CLIPART PASS — atmosphere + typography only
+   ===================================================================== */
+.pre-ring { width: 110px; height: 110px; border-radius: 50%; border: 1px solid rgba(217, 180, 106, 0.5); position: relative; animation: ringPulse 2.4s ease-in-out infinite; }
+.pre-ring::after { content: ""; position: absolute; inset: 14px; border-radius: 50%; border: 1px solid rgba(255, 122, 168, 0.5); animation: ringPulse 2.4s ease-in-out 0.3s infinite; }
+@keyframes ringPulse { 0%, 100% { transform: scale(0.9); opacity: 0.5; } 50% { transform: scale(1.08); opacity: 1; } }
+
+/* Story: oversized glowing numerals */
+.st-num { font-family: var(--font-serif), serif; font-weight: 300; font-size: clamp(9rem, 26vw, 22rem); line-height: 1; letter-spacing: 0.02em; color: transparent; -webkit-text-stroke: 1px rgba(217, 180, 106, 0.55); text-shadow: 0 0 60px rgba(217, 180, 106, 0.25); }
+
+/* Photo placeholders (gallery + guests) */
+.gx-ph { font-family: var(--font-display), sans-serif; font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase; color: rgba(239, 230, 207, 0.35); border: 1px dashed rgba(239, 230, 207, 0.25); padding: 0.6rem 1.1rem; border-radius: 99px; }
+.guest-ring { display: flex; align-items: center; justify-content: center; }
+
+/* Tier cards: no icon area */
+.tier { padding-top: 2.6rem; }
+.tier h3 { margin-top: 0; }
+.hx-title-wrap { padding-bottom: 12vh; }
